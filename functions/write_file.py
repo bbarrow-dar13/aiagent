@@ -34,33 +34,4 @@ def write_file(working_directory, file_path, content):
     except Exception as e:
         return f'Error: "{e}"...' 
 
-'''
 
-def get_file_content(working_directory, file_path):
-
-    MAX_CHARS = 10000
-
-
-    isfile_target_file = os.path.isfile(target_file)
-    if isfile_target_file == False:
-        return f'Error: File not found or is not a regular file: "{file_path}"'
-
-
-
-    try:
-
-        with open(target_file, "r") as f:
-            file_content_string = f.read(MAX_CHARS)
-
-            # After reading the first MAX_CHARS...
-            if f.read(1):
-                file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
-
-        return file_content_string
-
-    except Exception as e:
-        return f'Error: "{e}"...' 
-
-
-
-'''
