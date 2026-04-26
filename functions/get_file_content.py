@@ -1,5 +1,7 @@
 import os
 
+from google.genai import types
+
 def get_file_content(working_directory, file_path):
 
     MAX_CHARS = 10000
@@ -36,6 +38,36 @@ def get_file_content(working_directory, file_path):
 
     except Exception as e:
         return f'Error: "{e}"...' 
+
+
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="reads and displays the contents of the specified file, upto a limit of 10K characters",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Full file path of the file to read from",
+            ),
+        },
+    ),
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
